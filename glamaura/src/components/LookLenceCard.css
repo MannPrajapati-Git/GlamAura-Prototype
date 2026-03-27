@@ -1,0 +1,233 @@
+/* WRAPPER */
+.looklence-wrapper {
+  background-color: #000;
+  padding-bottom: 100px;
+  font-family: 'Montserrat', sans-serif;
+  color: #D1D5DB;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* CENTRAL VERTICAL LINE */
+.looklence-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(255, 215, 0, 0.25), rgba(255, 215, 0, 0.08));
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+/* BANNER */
+.looklence-banner {
+  width: 100%;
+  padding: 100px 60px 80px;
+  background: #0a0a0a;
+  border-bottom: 2px solid rgba(255, 215, 0, 0.15);
+  z-index: 2;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1.2s ease forwards;
+}
+
+.looklence-banner h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  background: linear-gradient(135deg, #fff, #FFD700, #F5C518);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+}
+
+.looklence-banner p {
+  font-size: 1.2rem;
+  max-width: 900px;
+  line-height: 1.7;
+  color: #E5E7EB;
+}
+
+/* TOOLS CONTAINER */
+.looklence-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* TOOL CARD */
+.tool-card {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(10, 10, 10, 0.9);
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(255, 215, 0, 0.1);
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+  opacity: 0;
+}
+
+/* CONNECTOR LINE */
+.tool-card.left::before,
+.tool-card.right::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 50vw;
+  height: 2px;
+  background: rgba(255, 215, 0, 0.2);
+  z-index: 0;
+}
+.tool-card.left::before { left: 100%; }
+.tool-card.right::before { right: 100%; }
+
+.tool-card.left { align-self: flex-start; }
+.tool-card.right { align-self: flex-end; }
+
+/* ANIMATIONS ON SCROLL */
+.tool-card.left.animate-in {
+  animation: slideFromLeft 0.8s ease forwards;
+}
+.tool-card.right.animate-in {
+  animation: slideFromRight 0.8s ease forwards;
+}
+
+/* KEYFRAMES */
+@keyframes slideFromLeft {
+  from { transform: translateX(-100px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideFromRight {
+  from { transform: translateX(100px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* INNER CONTENT */
+.tool-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+.tool-title {
+  font-family: 'Cormorant', serif;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, #fff, #FFD700, #F5C518);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+.tool-description {
+  font-size: 1rem;
+  margin-bottom: 25px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  position: relative;
+  z-index: 2;
+}
+
+/* HOVER EFFECT */
+.tool-card:hover {
+  box-shadow: 0 50px 150px rgba(255, 215, 0, 0.3);
+  border-color: rgba(255, 215, 0, 0.7);
+  transform: scale(1.02);
+}
+.tool-card:hover::after {
+  opacity: 1;
+}
+.tool-card:hover .tool-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+.tool-card:hover .tool-title {
+  transform: scale(1.05);
+}
+
+/* BUTTON */
+.start-btn {
+  background: linear-gradient(135deg, #FFD700, #F5C518);
+  padding: 12px 24px;
+  border: none;
+  color: #000;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+.start-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+}
+
+/* RADIAL BG EFFECT */
+.tool-card::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -30%;
+  width: 160%;
+  height: 160%;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 215, 0, 0.05) 0,
+    rgba(255, 215, 0, 0.05) 2px,
+    transparent 2px,
+    transparent 10px
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: 0;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 768px) {
+  .tool-card.left,
+  .tool-card.right {
+    align-self: center;
+  }
+
+  .tool-card {
+    max-width: 90%;
+    padding: 30px 20px;
+  }
+
+  .looklence-banner h1 {
+    font-size: 2rem;
+  }
+
+  .looklence-banner p {
+    font-size: 1rem;
+  }
+
+  .looklence-tools {
+    gap: 50px;
+  }
+
+  .tool-card::before {
+    display: none;
+  }
+}

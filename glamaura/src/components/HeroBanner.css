@@ -1,0 +1,99 @@
+/* shimmer-text */
+.shimmer-text {
+  background: linear-gradient(90deg, #FACC15, #FEF3C7, #FACC15, #F59E0B);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 8s infinite linear;
+}
+
+/* gold-border */
+.gold-border {
+  position: relative;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+
+  /* ✅ Sparkle support */
+  background-color: rgba(0, 0, 0, 0.85); /* previously possibly solid black */
+  z-index: 2;
+}
+.gold-border::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, #FACC15, #F59E0B, #FBBF24);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+/* CTA Button hover shine */
+.cta-button {
+  position: relative;
+  overflow: hidden;
+
+  /* ✅ Sparkle support if used alone */
+  background-color: rgba(0, 0, 0, 0.85);
+  z-index: 2;
+}
+.cta-button::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+  transform: rotate(45deg);
+  transition: all 0.5s;
+  opacity: 0;
+}
+.cta-button:hover::before {
+  animation: shine 1.5s;
+  opacity: 1;
+}
+@keyframes shine {
+  0% {
+    left: -100%;
+    opacity: 0.5;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* Animation for fade-in and bounce-in */
+@keyframes fade-in-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-fade-in-left {
+  animation: fade-in-left 1s ease-out forwards;
+}
+
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-bounce-in {
+  animation: bounce-in 1.2s ease-out forwards;
+}

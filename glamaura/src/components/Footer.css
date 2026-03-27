@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+
+/* 🔆 Shimmer Heading Text */
+.shimmer-text {
+  background: linear-gradient(90deg, #FACC15, #FEF3C7, #FACC15);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-footer 6s linear infinite;
+  font-size: 1.75rem;
+  font-weight: bold;
+}
+
+@keyframes shimmer-footer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* 📌 Footer Headings */
+.footer-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #FACC15;
+  margin-bottom: 0.5rem;
+}
+
+/* 🔗 Footer Links */
+.footer-link {
+  position: relative;
+  display: inline-block;
+  color: #d1d5db;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.footer-link:hover {
+  color: #FACC15;
+}
+
+.footer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, #F59E0B, #FACC15, #FEF3C7);
+  transition: width 0.3s ease;
+  z-index: 1;
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+/* ⭐ Icons in Footer */
+.footer-icon {
+  color: #FACC15;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.footer-icon:hover {
+  transform: scale(1.15);
+  color: #FDE68A;
+}
+
+/* 🎯 Main Section Wrapper */
+.footer-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+
+  /* ✅ Sparkle compatibility */
+  position: relative;
+  z-index: 1;
+  background-color: #000000; /* 🔥 Updated to pure black */
+}
+
+/* 👀 Animation trigger */
+.footer-fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 📱 Responsive Adjustments */
+@media (max-width: 768px) {
+  .footer-container {
+    padding: 2rem 1rem;
+  }
+
+  .footer-title {
+    margin-top: 1.5rem;
+  }
+}

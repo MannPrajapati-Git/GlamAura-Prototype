@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .nav-link {
+    @apply relative text-glam-gold-light hover:text-glam-gold transition-all duration-300;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute w-0 h-[2px] left-0 bottom-[-4px] bg-glam-gold transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .logo-text {
+    @apply text-transparent bg-gradient-to-r from-[#FACC15] to-[#FEF3C7] bg-clip-text text-2xl font-bold;
+    text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .gold-glow {
+    @apply bg-glam-gold text-black px-4 py-2 rounded-full font-semibold shadow-md transition-all duration-300;
+  }
+
+  .gold-glow:hover {
+    box-shadow: 0 0 15px rgba(250, 204, 21, 0.6);
+    background-color: #fcd34d;
+  }
+}
+
+/* shimmer-text */
+.shimmer-text {
+  background: linear-gradient(90deg, #FACC15, #FEF3C7, #FACC15, #F59E0B);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 8s infinite linear;
+}
+
+/* gold-border */
+.gold-border {
+  position: relative;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.gold-border::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, #FACC15, #F59E0B, #FBBF24);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+/* CTA Button hover shine */
+.cta-button {
+  position: relative;
+  overflow: hidden;
+}
+.cta-button::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+  transform: rotate(45deg);
+  transition: all 0.5s;
+  opacity: 0;
+}
+.cta-button:hover::before {
+  animation: shine 1.5s;
+  opacity: 1;
+}
+@keyframes shine {
+  0% {
+    left: -100%;
+    opacity: 0.5;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+

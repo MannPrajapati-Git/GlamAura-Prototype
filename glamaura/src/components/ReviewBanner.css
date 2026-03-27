@@ -1,0 +1,105 @@
+:root {
+  --gold: #FACC15;
+  --gold-light: #FEF3C7;
+  --gold-dark: #F59E0B;
+  --gold-gradient: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+  --gold-glow: 0 0 15px rgba(250, 204, 21, 0.5), 0 0 30px rgba(250, 204, 21, 0.3);
+}
+
+/* ✅ Review Banner Base */
+.review-banner {
+  background: linear-gradient(135deg, #000000 0%, #000000 100%);
+  background-color: rgba(0, 0, 0, 0.85); /* ✅ sparkle-compatible */
+  position: relative;
+  overflow: hidden;
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+  z-index: 2;
+  padding-top: 2rem;
+  padding-bottom: 0rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* ✅ Shimmer Gradient Title */
+.review-shimmer-text span {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 5px rgba(250, 204, 21, 0.3);
+}
+
+/* ✅ CTA Button with Shine */
+.review-cta-button {
+  background: var(--gold-gradient);
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  z-index: 2;
+}
+
+.review-cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--gold-glow);
+}
+
+.review-cta-button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(45deg);
+  animation: shimmerButton 3s infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmerButton {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+/* ✅ Star Icon Golden Glow */
+.review-star-icon {
+  color: var(--gold);
+  filter: drop-shadow(0 0 3px rgba(255, 204, 1, 0.5));
+}
+
+/* ✅ Fade Animation */
+.review-fade-in {
+  animation: reviewFadeIn 0.8s ease forwards;
+}
+
+@keyframes reviewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ✅ Responsive for Mobile */
+@media (max-width: 768px) {
+  .review-banner {
+    padding-top: 1.5rem;
+    padding-bottom: 0rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

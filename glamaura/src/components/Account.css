@@ -1,0 +1,323 @@
+/* ------------------- PARTICLES ------------------- */
+.account-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #FFD700;
+  border-radius: 50%;
+  opacity: 0;
+  animation: account-floatParticle 12s infinite ease-in-out;
+  box-shadow: 0 0 8px #FFD700;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes account-floatParticle {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(100vh) scale(0.5);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(80vh) scale(1);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(10vh) scale(1);
+  }
+}
+
+.account-particles-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+  animation: backgroundFade 1s ease-in-out;
+}
+
+@keyframes backgroundFade {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ------------------- GLOW LINES ------------------- */
+.account-glow-line {
+  background: linear-gradient(90deg, transparent, #FFD700, #FFAC33, transparent);
+  height: 1px;
+  animation: account-shimmerLine 4s infinite ease-in-out;
+  opacity: 0.6;
+  filter: blur(1px);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.account-glow-top { position: absolute; top: 20%; left: 0; width: 100%; }
+.account-glow-mid { position: absolute; top: 60%; right: 0; width: 80%; }
+.account-glow-bottom { position: absolute; top: 80%; left: 0; width: 60%; }
+
+@keyframes account-shimmerLine {
+  0%, 100% { opacity: 0; transform: translateX(-50px); }
+  50% { opacity: 1; transform: translateX(0); }
+}
+
+/* ------------------- GLOBAL ------------------- */
+body {
+  background: linear-gradient(135deg, #000000 0%, #1a1200 100%);
+  background-attachment: fixed;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.account-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding-top: 5rem;
+  padding-bottom: 2rem;
+  overflow: hidden;
+}
+
+/* ------------------- FORM BOX ------------------- */
+.account-form-box {
+  width: 700px;
+  padding: 3rem 4rem;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid transparent;
+  border-image: linear-gradient(135deg, #FFD700, #FFAC33, #FF9F00) 1;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+  position: relative;
+  z-index: 10;
+  transition: all 0.4s ease-in-out;
+  animation: zoomFadeIn 0.8s ease-in-out;
+}
+
+@keyframes zoomFadeIn {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ------------------- HEADER ------------------- */
+.account-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.account-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #FFD700, #FFB700, #FF9F00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  animation: account-fadeInUp 0.8s ease forwards;
+}
+
+.account-subtitle {
+  color: rgba(255, 255, 200, 0.85);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  margin-top: 4px;
+  text-align: center;
+}
+
+/* ------------------- TOGGLE SECTION ------------------- */
+.account-toggle-section {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  border-radius: 3rem;
+  padding: 0.4rem;
+  margin: 2rem 0;
+  background: rgba(255, 215, 0, 0.07);
+  backdrop-filter: blur(8px);
+}
+
+.account-toggle-btn {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: #FFD700;
+  cursor: pointer;
+  transition: all 0.4s ease-in-out;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.account-toggle-btn:hover {
+  color: #fff8dc;
+  text-shadow: 0 0 8px #FFD700;
+  transform: scale(1.02);
+}
+
+.account-toggle-btn.account-active-btn {
+  color: #000;
+  background: linear-gradient(to right, #fff8dc, #ffd700, #b8860b);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+  transform: scale(1.03);
+  transition: all 0.3s ease-in-out;
+}
+
+.account-toggle-btn.account-active-btn:hover {
+  background: linear-gradient(to right, #FFD700, #FFEB8A);
+  color: #000;
+  border: 2px solid #FFD700;
+  box-shadow: 0 0 10px #FFD700;
+  transform: scale(1.05);
+}
+
+/* ------------------- FORM AREA ------------------- */
+.account-form-body {
+  position: relative;
+  min-height: 380px;
+  margin-bottom: 1rem;
+}
+
+.account-form {
+  position: absolute;
+  width: 100%;
+  transition: all 0.4s ease;
+}
+
+.account-show-form {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.account-hide-form {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.account-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ------------------- INPUT FIELDS ------------------- */
+input {
+  width: 100%;
+  padding: 1.2rem 1.5rem;
+  border-radius: 1rem;
+  background: #000000;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: #fff;
+  font-size: 1rem;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: slideInputFade 0.6s ease-in-out forwards;
+  transition: all 0.3s ease;
+}
+
+@keyframes slideInputFade {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+input:focus {
+  outline: none;
+  border-color: #FFD700;
+  box-shadow: 0 0 10px #FFD700;
+}
+
+input:hover {
+  border-color: #ffda44;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+  transition: all 0.3s ease-in-out;
+}
+
+/* ------------------- SUBMIT BUTTON ------------------- */
+.account-submit-btn {
+  width: 100%;
+  padding: 1.2rem;
+  border-radius: 2.5rem;
+  background: linear-gradient(to right, #b8860b, #ffd700, #fff8dc);
+  color: #000;
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+  transition: all 0.3s ease-in-out;
+}
+
+.account-submit-btn:hover {
+  background: linear-gradient(to right, #FFD700, #FFEB8A);
+  color: #000;
+  border: 2px solid #FFD700;
+  box-shadow: 0 0 10px #FFD700;
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* ------------------- FORGOT PASSWORD ------------------- */
+.account-forgot-wrap {
+  text-align: right;
+}
+
+.account-forgot-link {
+  color: #FFD700;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.account-forgot-link:hover {
+  color: #FFB700;
+  text-decoration: underline;
+}
+
+/* ------------------- ANIMATIONS ------------------- */
+@keyframes account-fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------- RESPONSIVE ------------------- */
+@media (max-width: 768px) {
+  .account-form-box {
+    width: 90%;
+    padding: 2rem;
+    margin-top: 100px;
+  }
+
+  .account-title {
+    font-size: 2.2rem;
+  }
+
+  .account-form-fields {
+    gap: 1.2rem;
+  }
+}
